@@ -1,0 +1,55 @@
+---
+const flakes = Array.from({ length: 120 }, () => {
+  const depth = Math.random();
+  const duration = 24 - depth * 15;
+  return {
+    left: `${Math.random() * 100}%`,
+    width: `${1.5 + depth * 4}px`,
+    opacity: 0.24 + depth * 0.56,
+    animationDuration: `${duration}s`,
+    animationDelay: `${-Math.random() * duration}s`,
+    "--drift": `${Math.random() * 80 - 40}px`,
+  };
+});
+---
+
+<div class="snow" aria-hidden="true">
+  {flakes.map(style => <span style={style}></span>)}
+</div>
+
+<style>
+  .snow {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    color: color-mix(in srgb, var(--text-color) 24%, #b8e5ff);
+    mask-image: radial-gradient(ellipse 230px 290px, transparent 40%, black 100%);
+  }
+
+  span {
+    position: absolute;
+    top: -8px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 3px currentColor;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(var(--drift), 25dvh); }
+    50% { transform: translate(0, 50dvh); }
+    75% { transform: translate(var(--drift), 75dvh); }
+    100% { transform: translate(0, calc(100dvh + 10px)); }
+  }
+
+  @media (max-width: 640px) {
+    span:nth-child(even) { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .snow { display: none; }
+  }
+</style>

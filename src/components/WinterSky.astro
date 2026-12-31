@@ -1,0 +1,66 @@
+---
+import Snow from "./Snow.astro";
+import Fireworks from "./Fireworks.astro";
+---
+
+<div id="winter-effects" aria-hidden="true" hidden>
+  <canvas id="winter-sky" hidden></canvas>
+  <div class="fallback">
+    <Fireworks />
+    <Snow />
+  </div>
+</div>
+
+<script>
+  const effects = document.querySelector<HTMLElement>("#winter-effects")!;
+  const canvas = effects.querySelector("canvas")!;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let timer: number;
+  let stop: (() => void) | undefined;
+
+  function disable() {
+    clearTimeout(timer);
+    effects.hidden = true;
+    stop?.();
+    stop = undefined;
+  }
+
+  function refresh() {
+    clearTimeout(timer);
+    const now = new Date();
+    const day = now.getDate();
+    const month = now.getMonth();
+    const active = (month === 11 && day === 31) || (month === 0 && day === 1);
+    if (!active || reduced.matches) {
+      disable();
+    } else if (effects.hidden) {
+      effects.hidden = false;
+      if (navigator.gpu) {
+        import("../lib/winterSky").then(({ startSky }) => {
+          if (!effects.hidden && !stop) stop = startSky(canvas);
+        }).catch(error => console.warn("Using CSS winter effects", error));
+      }
+    }
+    const midnight = new Date(now.getFullYear(), month, day + 1);
+    timer = window.setTimeout(refresh, midnight.getTime() - now.getTime());
+  }
+
+  reduced.addEventListener("change", refresh);
+  document.addEventListener("visibilitychange", refresh);
+  window.addEventListener("pagehide", disable);
+  window.addEventListener("pageshow", refresh);
+  refresh();
+</script>
+
+<style>
+  canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse 240px 285px, transparent 45%, black);
+  }
+
+  canvas:not([hidden]) + .fallback { display: none; }
+</style>

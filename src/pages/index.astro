@@ -4,6 +4,7 @@ import ghAvatar from "../images/gh-avatar.jpg";
 import { Icon } from "astro-icon/components";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import WebGLImage from "../components/WebGLImage.astro";
+import WinterSky from "../components/WinterSky.astro";
 
 const linkIconSize = 32;
 ---
@@ -13,6 +14,7 @@ const linkIconSize = 32;
   description="NodeJS/ReactJS fullstack developer"
   noMain
 >
+  <WinterSky />
   <main>
     <a
       href="https://github.com/FrozenAlex"
@@ -108,6 +110,7 @@ const linkIconSize = 32;
 
 <style lang="postcss">
   main {
+    position: relative;
     min-height: 100vh;
     min-height: 100dvh;
     display: flex;

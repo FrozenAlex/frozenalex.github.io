@@ -1,0 +1,80 @@
+---
+const bursts = [
+  { left: "18%", top: "22%", color: "#24bede", "--delay": "0s" },
+  { left: "82%", top: "16%", color: "#f39838", "--delay": "3s" },
+  { left: "74%", top: "var(--lower, 73%)", color: "#c87aff", "--delay": "6s" },
+];
+const sparks = Array.from({ length: 30 }, (_, i) => ({
+  "--angle": `${i * 12}deg`,
+  "--reach": i % 2 ? "0.58em" : "1em",
+}));
+---
+
+<div class="fireworks" aria-hidden="true">
+  {bursts.map(burst => (
+    <div class="burst" style={burst}>
+      {sparks.map(spark => <span style={spark}></span>)}
+    </div>
+  ))}
+</div>
+
+<style>
+  .fireworks {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse 225px 270px, transparent 65%, black);
+  }
+
+  .burst {
+    position: absolute;
+    font-size: clamp(52px, 10vw, 140px);
+    animation: gravity 9s ease-in var(--delay) infinite both;
+  }
+
+  .burst::before, span {
+    position: absolute;
+    width: 3px;
+    height: 12px;
+    border-radius: 100%;
+    background: linear-gradient(white, currentColor 35%, transparent);
+    box-shadow: 0 0 7px currentColor;
+    animation: scatter 9s ease-out var(--delay) infinite both;
+  }
+
+  .burst::before {
+    content: "";
+    height: 32px;
+    animation-name: launch;
+  }
+
+  @keyframes launch {
+    0% { transform: translateY(35dvh); opacity: 0; }
+    3% { opacity: 1; }
+    9%, 100% { transform: translateY(0); opacity: 0; }
+  }
+
+  @keyframes scatter {
+    0%, 8% { transform: rotate(var(--angle)) scale(0.9); opacity: 0; }
+    9% { opacity: 1; }
+    17% { opacity: 0.9; }
+    25%, 100% {
+      transform: rotate(var(--angle)) translateY(calc(-1 * var(--reach))) scale(0.6);
+      opacity: 0;
+    }
+  }
+
+  @keyframes gravity {
+    0%, 8% { transform: translateY(0); }
+    25%, 100% { transform: translateY(0.4em); }
+  }
+
+  @media (max-width: 760px) {
+    .fireworks { --lower: 85%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fireworks { display: none; }
+  }
+</style>

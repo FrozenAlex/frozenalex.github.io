@@ -1,0 +1,66 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  name: string;
+  detail: string;
+  icon: string;
+  color: string;
+  href: string;
+  download?: boolean;
+}
+
+const { name, detail, icon, color, href, download } = Astro.props;
+---
+
+<a class="resource" href={href} style={{ "--tint": color }}>
+  <span class="symbol"><Icon name={`mdi:${icon}`} size={23} /></span>
+  <span>{name}<small>{detail}</small></span>
+  <Icon name={download ? "mdi:download-outline" : "mdi:arrow-top-right"} size={20} />
+</a>
+
+<style>
+  .resource {
+    display: grid;
+    height: 100%;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 14px;
+    align-items: center;
+    padding: 15px 18px 15px 15px;
+    background: #1c1d20;
+    border: 1px solid #2c2e32;
+    border-radius: 14px;
+    font-weight: 600;
+    transition: background-color 150ms, border-color 150ms;
+  }
+
+  small {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.84rem;
+    font-weight: 400;
+    color: #acb0ba;
+    overflow-wrap: anywhere;
+  }
+
+  .symbol {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    color: var(--tint);
+    background: color-mix(in srgb, currentColor 11%, transparent);
+  }
+
+  .resource > :global(svg) { color: #9398a3; }
+  .resource:is(:hover, :focus-visible) {
+    background: #232529;
+    border-color: color-mix(in srgb, var(--tint) 55%, #232529);
+  }
+
+  .resource:is(:hover, :focus-visible) > :global(svg) { color: var(--tint); }
+  @media (max-width: 760px) {
+    .resource { padding: 12px; gap: 10px; }
+  }
+</style>

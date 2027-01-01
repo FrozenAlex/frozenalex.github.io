@@ -1,0 +1,97 @@
+---
+import DirectoryLayout from "../layouts/DirectoryLayout.astro";
+import ResourceLink from "../components/ResourceLink.astro";
+import { maintained, shared, tools, community, libraries } from "../data/projects";
+
+const resources = [
+  { id: "mods", groups: [{ title: "Mods I maintain", entries: maintained }, { title: "Shared projects", entries: shared }] },
+  { id: "tools", groups: [{ title: "My tools", entries: tools }, { title: "Community tools I work on", entries: community }] },
+  { id: "libraries", groups: [{ title: "Quest libraries", entries: libraries }] },
+];
+---
+
+<DirectoryLayout
+  title="Projects"
+  subtitle="Quest mods and open source projects"
+  description="Explore my Beat Saber mods for Quest, tools and open source libraries."
+>
+  <nav aria-label="Project categories">
+    <a href="#mods">Quest mods</a>
+    <a href="#tools">Tools</a>
+    <a href="#libraries">Libraries</a>
+  </nav>
+
+  {resources.map(({ id, groups }) => (
+    <div id={id} data-category>
+      {groups.map(({ title, entries }) => (
+        <section>
+          <h2>{title}</h2>
+          <ul>
+            {entries.map(entry => <li><ResourceLink {...entry} /></li>)}
+          </ul>
+        </section>
+      ))}
+    </div>
+  ))}
+</DirectoryLayout>
+
+<script>
+  const nav = document.querySelector("main nav")!;
+  const tabs = [...nav.querySelectorAll("a")];
+  const panels = document.querySelectorAll<HTMLElement>("[data-category]");
+
+  function selectCategory() {
+    const current = tabs.find(tab => tab.hash === location.hash) ?? tabs[0];
+    for (const tab of tabs) {
+      if (tab === current) tab.setAttribute("aria-current", "page");
+      else tab.removeAttribute("aria-current");
+    }
+    for (const panel of panels) panel.hidden = current.hash !== "#" + panel.id;
+  }
+
+  // Keep ordinary section links usable when JavaScript is disabled.
+  for (const tab of tabs) {
+    tab.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.hash !== tab.hash) history.pushState(null, "", tab.hash);
+      selectCategory();
+    });
+  }
+  window.addEventListener("popstate", selectCategory);
+  selectCategory();
+</script>
+
+<style>
+  [hidden] { display: none; }
+  nav {
+    display: flex;
+    gap: clamp(12px, 4vw, 36px);
+    border-bottom: 1px solid #33363a;
+    font-weight: 600;
+    color: #b0b6bf;
+    margin-bottom: 20px;
+  }
+  nav a { padding: 0 0 12px; border-bottom: 2px solid transparent; }
+  nav a[aria-current] { color: var(--accent-color); border-color: currentColor; }
+  nav a:hover { color: white; }
+
+  section { margin-top: 26px; }
+  h2 { font-size: 1.125rem; font-weight: 650; margin-bottom: 12px; }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 20px;
+  }
+  @media (max-width: 760px) {
+    nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      text-align: center;
+      font-size: clamp(0.875rem, 4vw, 1rem);
+    }
+    nav a { padding: 12px 0; }
+    ul { grid-template-columns: 1fr; }
+  }
+</style>

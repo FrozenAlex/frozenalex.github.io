@@ -1,8 +1,6 @@
 ---
-import { Image } from "astro:assets";
-import { Icon } from "astro-icon/components";
-import MainLayout from "../layouts/MainLayout.astro";
-import ice from "../images/iceCube.png";
+import DirectoryLayout from "../layouts/DirectoryLayout.astro";
+import ResourceLink from "../components/ResourceLink.astro";
 
 const sections = [
   {
@@ -32,104 +30,26 @@ const sections = [
 ];
 ---
 
-<MainLayout
-  title="Useful links · FrozenAlex"
+<DirectoryLayout
+  title="Useful links"
+  subtitle="Beat Saber modding on Meta Quest"
   description="Beat Saber modding guides, tools and APK downloads for Meta Quest."
-  noMain
 >
-  <main>
-    <a class="home" href="/">
-      <Icon name="mdi:arrow-left" size={18} />
-      <span><span class="accent">Frozen</span>Alex</span>
-    </a>
-    <header>
-      <h1>Useful links</h1>
-      <p>Beat Saber modding on Meta Quest</p>
-      <div class="ice" aria-hidden="true">
-        <Image src={ice} width={192} alt="" />
-        <svg viewBox="0 0 140 110" fill="currentColor">
-          <path id="spark" d="M12 0Q12 12 24 12Q12 12 12 24Q12 12 0 12Q12 12 12 0" />
-          <use href="#spark" transform="translate(119 65) scale(.75)" />
-          <use href="#spark" transform="translate(8 80) scale(.45)" />
-          <circle cx="112" cy="9" r="2" />
-          <circle cx="131" cy="49" r="1.5" />
-        </svg>
-      </div>
-    </header>
-    <div class="groups">
-      {sections.map(({ title, links, download }) => (
-        <section class:list={{ downloads: download }}>
-          <h2>{title}</h2>
-          <ul>
-            {links.map(({ name, detail, icon, color, href }) => (
-              <li>
-                <a class="resource" href={href} style={{ "--tint": color }}>
-                  <span class="symbol"><Icon name={`mdi:${icon}`} size={23} /></span>
-                  <span>{name}<small>{detail}</small></span>
-                  <Icon name={download ? "mdi:download-outline" : "mdi:arrow-top-right"} size={20} />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </div>
-  </main>
-</MainLayout>
+  <div class="groups">
+    {sections.map(({ title, links, download }) => (
+      <section class:list={{ downloads: download }}>
+        <h2>{title}</h2>
+        <ul>
+          {links.map(link => (
+            <li><ResourceLink {...link} download={download} /></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</DirectoryLayout>
 
 <style>
-  main {
-    max-width: 900px;
-    margin: auto;
-    padding: clamp(24px, 6vh, 80px) 24px 48px;
-  }
-
-  .home {
-    display: inline-flex;
-    gap: 8px;
-    align-items: center;
-    font-weight: 650;
-  }
-
-  header {
-    position: relative;
-    margin: 36px 0 40px;
-  }
-
-  h1 {
-    font-size: clamp(2rem, 6vw, 3.25rem);
-    font-weight: 750;
-    letter-spacing: -0.045em;
-    line-height: 1.15;
-  }
-
-  p {
-    margin-top: 8px;
-    color: #b0b6bf;
-  }
-
-  .ice {
-    position: absolute;
-    width: 134px;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #aefaff;
-  }
-
-  .ice img {
-    width: 72%;
-    margin: auto;
-    transform: rotate(12deg);
-    filter: drop-shadow(0 5px 24px #36dfff29);
-  }
-
-  .ice svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-  }
-
   .groups, .downloads ul {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -149,54 +69,8 @@ const sections = [
     gap: 8px;
   }
 
-  .resource {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: 14px;
-    align-items: center;
-    padding: 15px 18px 15px 15px;
-    background: #1c1d20;
-    border: 1px solid #2c2e32;
-    border-radius: 14px;
-    font-weight: 600;
-    transition: background-color 150ms, border-color 150ms;
-  }
-
-  small {
-    display: block;
-    margin-top: 2px;
-    font-size: 0.84rem;
-    font-weight: 400;
-    color: #acb0ba;
-    overflow-wrap: anywhere;
-  }
-
-  .symbol {
-    display: grid;
-    place-items: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 11px;
-    color: var(--tint);
-    background: color-mix(in srgb, currentColor 11%, transparent);
-  }
-
-  .resource > :global(svg) { color: #9398a3; }
-  .resource:is(:hover, :focus-visible) {
-    background: #232529;
-    border-color: color-mix(in srgb, var(--tint) 55%, #232529);
-  }
-
-  .resource:is(:hover, :focus-visible) > :global(svg) { color: var(--tint); }
-  .home:hover { color: var(--accent-color); }
-
   @media (max-width: 760px) {
-    main { max-width: 520px; padding: 24px 16px 40px; }
-    header { margin: 26px 0 28px; padding-right: 80px; }
-    .ice { width: 76px; right: 0; }
-    p { font-size: 0.875rem; }
     .groups, .downloads ul { grid-template-columns: 1fr; }
     .downloads ul { gap: 8px; }
-    .resource { padding: 12px; gap: 10px; }
   }
 </style>

@@ -1,6 +1,8 @@
 @import "tailwindcss";
 :root {
   color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: #78baff transparent;
   --text-color: #f2f8ff;
   --ice: #80f5ff;
   --soft: #c7d6f1;
@@ -45,12 +47,15 @@ svg {
   flex-shrink: 0;
 }
 .wrap {
-  width: min(84%, 1170px);
-  margin-inline: auto;
+  /* Center against the full viewport even when a classic scrollbar appears. */
+  --wrap-width: min(84vw, 1170px);
+  width: var(--wrap-width);
+  margin-inline-start: calc((100vw - var(--wrap-width)) / 2);
 }
 .scenery {
   position: fixed;
   inset: 0;
+  width: 100vw;
   pointer-events: none;
   z-index: -1;
   overflow: hidden;
@@ -162,7 +167,7 @@ h1 {
 }
 @media (max-width: 900px) {
   .wrap {
-    width: 89%;
+    --wrap-width: 89vw;
   }
 }
 @media (max-width: 740px) {
@@ -212,7 +217,7 @@ h1 {
 }
 @media (max-width: 380px) {
   .wrap {
-    width: 92%;
+    --wrap-width: 92vw;
   }
   .brand {
     font-size: 1.14rem;

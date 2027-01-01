@@ -49,7 +49,8 @@ const {
     <meta name="author" content="FrozenAlex" />
     {description && <meta name="description" content={description} />}
     {keywords && <meta name="keywords" content={keywords} />}
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#121212" />
+    <meta name="color-scheme" content="dark" />
     {publishDate && <meta name="publish_date" content={publishDate} />}
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content={title ? title : "FrozenAlex"} />
@@ -92,18 +93,9 @@ const {
       )
     }
   </body>
-  <script>
-    if (localStorage.getItem("theme")) {
-      const newTheme = localStorage.getItem("theme");
-      document.body.classList.add(`${newTheme}`);
-    }
-  </script>
 </html>
 
 <style lang="postcss">
-  body {
-    transition: color 0.3s, background-color 0.3s;
-  }
   header {
       background-color: #222;
       color: white;

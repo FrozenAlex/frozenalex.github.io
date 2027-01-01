@@ -2,7 +2,6 @@
 import MainLayout from "../layouts/MainLayout.astro";
 import ghAvatar from "../images/gh-avatar.jpg";
 import { Icon } from "astro-icon/components";
-import ThemeToggle from "../components/ThemeToggle.astro";
 import WebGLImage from "../components/WebGLImage.astro";
 import WinterSky from "../components/WinterSky.astro";
 
@@ -54,7 +53,7 @@ const linkIconSize = 32;
           class="py-2"
           ><Icon
             name="kofi"
-            class="text-pink-500 dark:text-pink-300"
+            class="text-pink-300"
             size={linkIconSize}
           /></a
         >
@@ -66,7 +65,7 @@ const linkIconSize = 32;
           class="py-2"
           ><Icon
             name="mdi:email"
-            class="text-lime-600 dark:text-lime-200"
+            class="text-lime-200"
             size={linkIconSize}
           /></a
         >
@@ -80,7 +79,7 @@ const linkIconSize = 32;
           class="py-2"
           ><Icon
             name="mdi:linkedin"
-            class="text-blue-500 dark:text-blue-200"
+            class="text-blue-200"
             size={linkIconSize}
           /></a
         >
@@ -94,7 +93,7 @@ const linkIconSize = 32;
           class="py-2"
           ><Icon
             name="mdi:github"
-            class="text-black-300 dark:text-gray-100"
+            class="text-gray-100"
             size={linkIconSize}
           /></a
         >
@@ -104,7 +103,6 @@ const linkIconSize = 32;
     <div>
       <a href="/links/" style="color:rgb(19, 156, 165)">Useful links</a>
     </div>
-    <ThemeToggle fixed />
   </main>
 </MainLayout>
 

@@ -61,37 +61,3 @@ const resources = [
   window.addEventListener("popstate", selectCategory);
   selectCategory();
 </script>
-
-<style>
-  [hidden] { display: none; }
-  nav {
-    display: flex;
-    gap: clamp(12px, 4vw, 36px);
-    border-bottom: 1px solid #33363a;
-    font-weight: 600;
-    color: #b0b6bf;
-    margin-bottom: 20px;
-  }
-  nav a { padding: 0 0 12px; border-bottom: 2px solid transparent; }
-  nav a[aria-current] { color: var(--accent-color); border-color: currentColor; }
-  nav a:hover { color: white; }
-
-  section { margin-top: 26px; }
-  h2 { font-size: 1.125rem; font-weight: 650; margin-bottom: 12px; }
-  ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 20px;
-  }
-  @media (max-width: 760px) {
-    nav {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0;
-      text-align: center;
-      font-size: clamp(0.875rem, 4vw, 1rem);
-    }
-    nav a { padding: 12px 0; }
-    ul { grid-template-columns: 1fr; }
-  }
-</style>

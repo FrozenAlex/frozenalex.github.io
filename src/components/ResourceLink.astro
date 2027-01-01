@@ -1,84 +1,18 @@
 ---
 import { Icon } from "astro-icon/components";
-
 interface Props {
   name: string;
-  detail?: string;
+  detail: string;
   icon: string;
   color: string;
   href: string;
   download?: boolean;
 }
-
 const { name, detail, icon, color, href, download } = Astro.props;
-const arrow = href.startsWith("/") ? "mdi:chevron-right" : "mdi:arrow-top-right";
 ---
 
-<a class:list={["resource", { compact: !detail }]} href={href} style={{ "--tint": color }}>
-  <span class="symbol"><Icon name={`mdi:${icon}`} size={detail ? 23 : 20} /></span>
-  <span>{name}{detail && <small>{detail}</small>}</span>
-  <Icon name={download ? "mdi:download-outline" : arrow} size={20} />
+<a class="item" href={href} style={{ "--tint": color }}>
+  <Icon name={"mdi:" + icon} size={27} />
+  <span>{name}<small>{detail}</small></span>
+  <Icon name={download ? "mdi:download-outline" : "mdi:arrow-top-right"} size={21} />
 </a>
-
-<style>
-  .resource {
-    display: grid;
-    height: 100%;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 14px;
-    align-items: center;
-    padding: 15px 18px 15px 15px;
-    background-color: rgb(28 29 32 / 50%);
-    backdrop-filter: blur(1.5px);
-    border: 1px solid rgb(255 255 255 / 8%);
-    border-radius: 14px;
-    font-weight: 600;
-    transition: background-color 150ms, border-color 150ms;
-  }
-
-  small {
-    display: block;
-    margin-top: 2px;
-    font-size: 0.84rem;
-    font-weight: 400;
-    color: #acb0ba;
-    overflow-wrap: anywhere;
-  }
-
-  .symbol {
-    display: grid;
-    place-items: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 11px;
-    color: var(--tint);
-    background: color-mix(in srgb, currentColor 11%, transparent);
-  }
-
-  .resource > :global(svg) { color: #9398a3; }
-  .resource:is(:hover, :focus-visible) {
-    background-color: rgb(35 37 41 / 60%);
-    border-color: color-mix(in srgb, var(--tint) 55%, #232529);
-  }
-
-  .resource:is(:hover, :focus-visible) > :global(svg) { color: var(--tint); }
-  @media (max-width: 760px) {
-    .resource { padding: 12px; gap: 10px; }
-  }
-
-  .compact {
-    padding: 10px;
-    gap: 10px;
-    font-size: 0.9375rem;
-  }
-
-  .compact .symbol {
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-  }
-
-  @media (max-width: 410px) {
-    .compact { gap: 6px; padding-inline: 8px; font-size: 0.875rem; }
-  }
-</style>

@@ -1,137 +1,33 @@
 ---
-import MainLayout from "../layouts/MainLayout.astro";
-import ghAvatar from "../images/gh-avatar.jpg";
 import { Icon } from "astro-icon/components";
+import MainLayout from "../layouts/MainLayout.astro";
+import portrait from "../images/gh-avatar.jpg";
 import WebGLImage from "../components/WebGLImage.astro";
-import WinterSky from "../components/WinterSky.astro";
-import ResourceLink from "../components/ResourceLink.astro";
-
-const linkIconSize = 32;
+import "../styles/cover.css";
 ---
 
 <MainLayout
-  title="FrozenAlex 🧊"
-  description="NodeJS/ReactJS fullstack developer"
-  noMain
+  title="FrozenAlex"
+  description="I build web apps with Node.js and React and make Beat Saber mods for Quest."
 >
-  <WinterSky />
-  <main>
-    <a
-      href="https://github.com/FrozenAlex"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Open FrozenAlex on GitHub"
-      draggable="false"
-      class="select-none"
-    >
-      <WebGLImage
-        src={ghAvatar}
-        alt="FrozenAlex GitHub avatar"
-      />
+  <main class="hero wrap">
+    <div class="intro">
+      <h1>FrozenAlex</h1>
+      <p>I build web apps with Node.js and React.<br /> I also make Beat Saber mods for Quest.</p>
+      <nav class="explore" aria-label="Explore">
+        <a href="/projects/">Projects</a>
+        <a href="/links/"><Icon name="mdi:link-variant" size={23} />Useful links</a>
+      </nav>
+    </div>
+    <a class="album" href="https://github.com/FrozenAlex" target="_blank" rel="noopener noreferrer"
+       aria-label="View FrozenAlex on GitHub" draggable="false">
+      <div class="record" aria-hidden="true"></div>
+      <div class="jacket">
+        <WebGLImage src={portrait} alt="FrozenAlex’s avatar on a record sleeve" size={400} />
+      </div>
+      <Icon name="mdi:star-four-points" class="shine north" />
+      <Icon name="mdi:star-four-points" class="shine east" />
+      <Icon name="mdi:star-four-points" class="shine west" />
     </a>
-
-    <h1 class="text-5xl font-bold mt-3">
-      <span class="accent">Frozen</span>Alex
-    </h1>
-
-    <p class="text-xl text-center mt-1">
-      <span class="transition-all hover:text-green-400">Node</span>/<span
-        class="transition-all hover:text-blue-400">React</span
-      >
-      {" "}developer
-      <br />
-    </p>
-    <p class="text-center mt-2">
-      I build modern applications/web sites. <br />
-      I make Beat Saber mods in my free time. <br />
-    </p>
-    <ul class="flex gap-4 mt-4 mb-3">
-      <li class="inline-block">
-        <a
-          href="https://ko-fi.com/frozenalex"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Support FrozenAlex on Ko-fi"
-          class="py-2"
-          ><Icon
-            name="kofi"
-            class="text-pink-300"
-            size={linkIconSize}
-          /></a
-        >
-      </li>
-      <li class="inline-block">
-        <a
-          href="mailto:work@frozenalex.com"
-          aria-label="Email FrozenAlex"
-          class="py-2"
-          ><Icon
-            name="mdi:email"
-            class="text-lime-200"
-            size={linkIconSize}
-          /></a
-        >
-      </li>
-      <li class="inline-block">
-        <a
-          href="https://www.linkedin.com/in/frozenalex"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Open FrozenAlex on LinkedIn"
-          class="py-2"
-          ><Icon
-            name="mdi:linkedin"
-            class="text-blue-200"
-            size={linkIconSize}
-          /></a
-        >
-      </li>
-      <li class="inline-block">
-        <a
-          href="https://github.com/FrozenAlex"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Open FrozenAlex GitHub profile"
-          class="py-2"
-          ><Icon
-            name="mdi:github"
-            class="text-gray-100"
-            size={linkIconSize}
-          /></a
-        >
-      </li>
-    </ul>
-
-    <nav aria-label="Explore">
-      <ResourceLink href="/projects/" name="Projects" icon="view-grid-outline" color="#50e4e4" />
-      <ResourceLink href="/links/" name="Useful links" icon="link-variant" color="#a79aff" />
-    </nav>
   </main>
 </MainLayout>
-
-<style lang="postcss">
-  main {
-    position: relative;
-    min-height: 100vh;
-    min-height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 2rem;
-  }
-
-  nav {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    width: min(390px, 100vw - 32px);
-    gap: 12px;
-    margin-top: 10px;
-  }
-
-  @media (max-width: 375px) {
-    nav { grid-template-columns: 1fr; max-width: 280px; gap: 8px; }
-  }
-</style>

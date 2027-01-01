@@ -1,42 +1,235 @@
 @import "tailwindcss";
-
-html {
-    scroll-behavior: smooth;
-    box-sizing: border-box;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
-}
-
 :root {
-    color-scheme: dark;
-    --bg-color: #121212;
-    --accent-color: #32f7f7;
-    --text-color: #ffffff;
+  color-scheme: dark;
+  --text-color: #f2f8ff;
+  --ice: #80f5ff;
+  --soft: #c7d6f1;
+  --ink: #071129;
+  --dawn: #ffb7cf;
+  line-height: normal;
+  font-family: "Outfit Variable", sans-serif;
+  color: var(--text-color);
+  background: var(--ink);
 }
-
+body,
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
 body {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 5px;
+}
+[hidden] {
+  display: none !important;
+}
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+.wrap {
+  width: min(84%, 1170px);
+  margin-inline: auto;
+}
+.scenery {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 55% 75% at 3% 43%, #070f28b5, transparent),
+    radial-gradient(ellipse 62% 65% at 78% 44%, #21569b70, transparent),
+    linear-gradient(#060f27, #102355 55%, #3456a1 69%, #7887dd 77%, var(--dawn) 84%, #1b3564 90%);
+}
+.stars {
+  position: absolute;
+  inset: 0;
+  background: url(/stars.webp) center top / 1050px auto;
+  mask-image: linear-gradient(black 60%, transparent 90%);
+}
+.comet {
+  position: absolute;
+  top: 18%;
+  left: 40%;
+  width: clamp(80px, 10vw, 196px);
+  height: 1px;
+  background: linear-gradient(to right, #b3edff, #7fcfff50 32%, transparent);
+  transform: rotate(-25deg);
+  filter: drop-shadow(0 0 4px #57aeff);
+}
+.comet::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  width: 4px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+}
+.comet.second {
+  left: 89%;
+  top: 53%;
+  opacity: 0.5;
+  scale: 0.55;
+}
+#winter-effects {
+  position: absolute;
+  inset: 0;
+  opacity: 0.72;
+}
+.mountains {
+  position: absolute;
+  inset: auto 0 0;
+  /* Keep the taller summits clear of the record sleeve on wide screens. */
+  height: clamp(11.6vw, min(32svh, 52svh - 14vw), 29vw);
+  background: url(/ridgeline.webp) center bottom / cover no-repeat;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: clamp(22px, 4.7svh, 52px);
+}
+.brand,
+.social,
+.social a,
+.pages {
+  display: flex;
+  align-items: center;
+}
+.brand {
+  font-size: 1.6rem;
+  letter-spacing: -0.038em;
+  font-weight: 775;
+  min-height: 44px;
+  transform: skew(-7deg);
+}
+.social {
+  gap: 6px;
+}
+.social a {
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+}
+.social a:last-child {
+  margin-left: 16px;
+  padding: 0 18px;
+  border: 1px solid #a9daff4a;
+  background: #a9daff0f;
+  border-radius: 100px;
+  gap: 10px;
+  font-weight: 540;
+}
+.social a:hover,
+.pages a:hover,
+.pages [aria-current] {
+  color: var(--ice);
+}
+.pages {
+  gap: clamp(16px, 3vw, 42px);
+  font-size: 1.1rem;
+  font-weight: 550;
+}
+.pages a {
+  padding-block: 12px;
+}
+h1 {
+  font-weight: 795;
+  letter-spacing: -0.039em;
+  line-height: 1.05;
+  transform: skew(-7deg);
+  width: fit-content;
+  margin-left: -0.03em;
+}
+@media (max-width: 900px) {
+  .wrap {
+    width: 89%;
+  }
+}
+@media (max-width: 740px) {
+  header {
+    padding-block: 16px;
+  }
+  .brand {
+    font-size: 1.32rem;
+  }
+  .social {
+    gap: 0;
+  }
+  .social a:last-child {
     margin: 0;
     padding: 0;
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    min-height: 100vh;
-    min-height: 100dvh; /* For mobile browsers that support dynamic viewport units */
+    border: none;
+    background: none;
+  }
+  .social span {
+    display: none;
+  }
+  .social svg {
+    width: 22px;
+    height: 22px;
+  }
+  .pages {
+    font-size: 1rem;
+  }
+  .mountains {
+    height: clamp(11.6vw, 22svh, 29vw);
+  }
+  .scenery {
+    background:
+      radial-gradient(ellipse 90% 35% at 50% 28%, #224588, transparent),
+      linear-gradient(#060f27, #0e1e49 66%, #3559aa 81%, #ffbad5 93%);
+  }
+  .comet {
+    top: 20%;
+    left: 4%;
+  }
 }
-
-.accent {
-    color: var(--accent-color);
+@media (max-aspect-ratio: 4/5) {
+  .mountains {
+    height: clamp(31.25vw, min(22svh, 30svh - 60px), 52vw);
+    background-image: url(/ridgeline-portrait.webp);
+  }
 }
-
-.accent-hover {
-    transition: color 0.3s ease;
+@media (max-width: 380px) {
+  .wrap {
+    width: 92%;
+  }
+  .brand {
+    font-size: 1.14rem;
+  }
+  .pages {
+    font-size: 0.93rem;
+    gap: 12px;
+  }
+  .social a {
+    min-width: 39px;
+  }
 }
-.accent-hover:hover {
-    color: var(--accent-color);
-    cursor: pointer;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
-
-a:focus-visible,
-button:focus-visible {
-    outline: 3px solid var(--accent-color);
-    outline-offset: 4px;
-}
-

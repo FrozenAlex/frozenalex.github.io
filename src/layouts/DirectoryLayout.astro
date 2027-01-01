@@ -1,67 +1,18 @@
 ---
 import MainLayout from "./MainLayout.astro";
-import WinterSky from "../components/WinterSky.astro";
-
+import "../styles/directory.css";
 interface Props {
   title: string;
-  subtitle: string;
   description: string;
+  subtitle: string;
 }
-
-const { title, subtitle, description } = Astro.props;
+const { title, description, subtitle } = Astro.props;
 ---
 
-<MainLayout title={title + " · FrozenAlex"} description={description} noMain>
-  <WinterSky />
-  <main>
-    <a class="home" href="/" aria-label="FrozenAlex home">
-      <span class="accent">Frozen</span>Alex
-    </a>
-    <header>
-      <h1>{title}</h1>
-      <p>{subtitle}</p>
-    </header>
+<MainLayout title={title} description={description}>
+  <main class="catalog wrap">
+    <h1>{title}</h1>
+    <p>{subtitle}</p>
     <slot />
   </main>
 </MainLayout>
-
-<style>
-  main {
-    position: relative;
-    max-width: 900px;
-    margin: auto;
-    padding: clamp(24px, 6vh, 80px) 24px 48px;
-  }
-
-  .home {
-    display: inline-block;
-    font-size: clamp(1.375rem, 2.5vw, 1.5rem);
-    font-weight: 750;
-    letter-spacing: -0.035em;
-    line-height: 1.2;
-  }
-
-  header {
-    margin: 36px 0 40px;
-  }
-
-  h1 {
-    font-size: clamp(2rem, 6vw, 3.25rem);
-    font-weight: 750;
-    letter-spacing: -0.045em;
-    line-height: 1.15;
-  }
-
-  p {
-    margin-top: 8px;
-    color: #b0b6bf;
-  }
-
-  .home:hover { color: var(--accent-color); }
-
-  @media (max-width: 760px) {
-    main { max-width: 520px; padding: 24px 16px 40px; }
-    header { margin: 26px 0 28px; }
-    p { font-size: 0.875rem; }
-  }
-</style>

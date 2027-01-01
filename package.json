@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@astrojs/react": "^7.1.13",
+    "@fontsource-variable/outfit": "5.3.1",
     "@iconify-json/mdi": "^1.2.3",
     "@iconify/json": "^2.2.575",
     "@tailwindcss/vite": "^4.3.5",

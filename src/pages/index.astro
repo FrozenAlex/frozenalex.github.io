@@ -4,6 +4,7 @@ import ghAvatar from "../images/gh-avatar.jpg";
 import { Icon } from "astro-icon/components";
 import WebGLImage from "../components/WebGLImage.astro";
 import WinterSky from "../components/WinterSky.astro";
+import ResourceLink from "../components/ResourceLink.astro";
 
 const linkIconSize = 32;
 ---
@@ -20,6 +21,7 @@ const linkIconSize = 32;
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Open FrozenAlex on GitHub"
+      draggable="false"
       class="select-none"
     >
       <WebGLImage
@@ -100,9 +102,9 @@ const linkIconSize = 32;
       </li>
     </ul>
 
-    <nav aria-label="Explore" class="flex flex-wrap justify-center gap-x-5 text-teal-300">
-      <a class="py-2 hover:underline" href="/projects/">Projects</a>
-      <a class="py-2 hover:underline" href="/links/">Useful links</a>
+    <nav aria-label="Explore">
+      <ResourceLink href="/projects/" name="Projects" icon="view-grid-outline" color="#50e4e4" />
+      <ResourceLink href="/links/" name="Useful links" icon="link-variant" color="#a79aff" />
     </nav>
   </main>
 </MainLayout>
@@ -119,5 +121,17 @@ const linkIconSize = 32;
     max-width: 700px;
     margin: 0 auto;
     padding: 2rem;
+  }
+
+  nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: min(390px, 100vw - 32px);
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  @media (max-width: 375px) {
+    nav { grid-template-columns: 1fr; max-width: 280px; gap: 8px; }
   }
 </style>

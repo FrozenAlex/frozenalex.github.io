@@ -3,7 +3,7 @@ import { Icon } from "astro-icon/components";
 
 interface Props {
   name: string;
-  detail: string;
+  detail?: string;
   icon: string;
   color: string;
   href: string;
@@ -11,12 +11,13 @@ interface Props {
 }
 
 const { name, detail, icon, color, href, download } = Astro.props;
+const arrow = href.startsWith("/") ? "mdi:chevron-right" : "mdi:arrow-top-right";
 ---
 
-<a class="resource" href={href} style={{ "--tint": color }}>
-  <span class="symbol"><Icon name={`mdi:${icon}`} size={23} /></span>
-  <span>{name}<small>{detail}</small></span>
-  <Icon name={download ? "mdi:download-outline" : "mdi:arrow-top-right"} size={20} />
+<a class:list={["resource", { compact: !detail }]} href={href} style={{ "--tint": color }}>
+  <span class="symbol"><Icon name={`mdi:${icon}`} size={detail ? 23 : 20} /></span>
+  <span>{name}{detail && <small>{detail}</small>}</span>
+  <Icon name={download ? "mdi:download-outline" : arrow} size={20} />
 </a>
 
 <style>
@@ -62,5 +63,28 @@ const { name, detail, icon, color, href, download } = Astro.props;
   .resource:is(:hover, :focus-visible) > :global(svg) { color: var(--tint); }
   @media (max-width: 760px) {
     .resource { padding: 12px; gap: 10px; }
+  }
+
+  .compact {
+    background-color: rgb(28 29 32 / 50%);
+    backdrop-filter: blur(1.5px);
+    border-color: rgb(255 255 255 / 8%);
+    padding: 10px;
+    gap: 10px;
+    font-size: 0.9375rem;
+  }
+
+  .compact:is(:hover, :focus-visible) {
+    background-color: rgb(35 37 41 / 60%);
+  }
+
+  .compact .symbol {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+
+  @media (max-width: 410px) {
+    .compact { gap: 6px; padding-inline: 8px; font-size: 0.875rem; }
   }
 </style>

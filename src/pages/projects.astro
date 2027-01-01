@@ -15,14 +15,14 @@ const resources = [
   subtitle="Quest mods and open source projects"
   description="Explore my Beat Saber mods for Quest, tools and open source libraries."
 >
-  <nav aria-label="Project categories">
+  <nav aria-label="Project categories" data-project-tabs>
     <a href="#mods">Quest mods</a>
     <a href="#tools">Tools</a>
     <a href="#libraries">Libraries</a>
   </nav>
 
   {resources.map(({ id, groups }) => (
-    <div id={id} data-category>
+    <div id={id} data-category={id}>
       {groups.map(({ title, entries }) => (
         <section>
           <h2>{title}</h2>
@@ -36,28 +36,34 @@ const resources = [
 </DirectoryLayout>
 
 <script>
-  const nav = document.querySelector("main nav")!;
-  const tabs = [...nav.querySelectorAll("a")];
-  const panels = document.querySelectorAll<HTMLElement>("[data-category]");
+  import { navigate } from "astro:transitions/client";
 
   function selectCategory() {
+    const tabs = [...document.querySelectorAll<HTMLAnchorElement>("[data-project-tabs] a")];
+    if (!tabs.length) return;
+    const panels = document.querySelectorAll<HTMLElement>("[data-category]");
     const current = tabs.find(tab => tab.hash === location.hash) ?? tabs[0];
     for (const tab of tabs) {
       if (tab === current) tab.setAttribute("aria-current", "page");
       else tab.removeAttribute("aria-current");
     }
-    for (const panel of panels) panel.hidden = current.hash !== "#" + panel.id;
+    for (const panel of panels) panel.hidden = current.hash !== "#" + panel.dataset.category;
   }
 
-  // Keep ordinary section links usable when JavaScript is disabled.
-  for (const tab of tabs) {
-    tab.addEventListener("click", event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      if (location.hash !== tab.hash) history.pushState(null, "", tab.hash);
-      selectCategory();
-    });
-  }
+  document.addEventListener("astro:page-load", () => {
+    // Keep anchors for no-JS visitors, but don't scroll when switching tabs.
+    for (const panel of document.querySelectorAll("[data-category]")) {
+      panel.removeAttribute("id");
+    }
+    selectCategory();
+    for (const tab of document.querySelectorAll<HTMLAnchorElement>("[data-project-tabs] a")) {
+      tab.addEventListener("click", async event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        await navigate(tab.href);
+        selectCategory();
+      });
+    }
+  });
   window.addEventListener("popstate", selectCategory);
-  selectCategory();
 </script>

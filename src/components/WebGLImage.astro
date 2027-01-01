@@ -35,9 +35,7 @@ const { src, alt, size = 280 } = Astro.props;
   import fragmentShaderSource from "../shaders/profile-image.frag.glsl?raw";
   import vertexShaderSource from "../shaders/profile-image.vert.glsl?raw";
 
-  const roots = document.querySelectorAll<HTMLElement>("[data-webgl-image]");
-
-  roots.forEach((root) => {
+  function initializeImage(root: HTMLElement) {
     if (root.dataset.webglInitialized === "true") return;
 
     const image = root.querySelector<HTMLImageElement>("img");
@@ -76,6 +74,10 @@ const { src, alt, size = 280 } = Astro.props;
       motion.removeEventListener("change", syncMotion);
       renderer?.destroy();
     }, { once: true });
+  }
+
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll<HTMLElement>("[data-webgl-image]").forEach(initializeImage);
   });
 </script>
 

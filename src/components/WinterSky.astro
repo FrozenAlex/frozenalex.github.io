@@ -46,6 +46,19 @@ import Fireworks from "./Fireworks.astro";
   }
 
   reduced.addEventListener("change", refresh);
+  // A DOM move can restart CSS animations even when the canvas is persisted.
+  // The fallback's snow and bursts share a start time with individual delays.
+  document.addEventListener("astro:before-swap", () => {
+    if (effects.hidden || !canvas.hidden) return;
+    const start = effects.getAnimations({ subtree: true })[0]?.startTime;
+    if (start == null) return;
+    document.addEventListener("astro:after-swap", () => {
+      for (const animation of effects.getAnimations({ subtree: true })) {
+        animation.startTime = start;
+      }
+    }, { once: true });
+  });
+
   document.addEventListener("visibilitychange", refresh);
   window.addEventListener("pagehide", disable);
   window.addEventListener("pageshow", refresh);

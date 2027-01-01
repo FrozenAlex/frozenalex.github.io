@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import MainLayout from "./MainLayout.astro";
+import WinterSky from "../components/WinterSky.astro";
 import ice from "../images/iceCube.png";
 
 interface Props {
@@ -14,6 +15,7 @@ const { title, subtitle, description } = Astro.props;
 ---
 
 <MainLayout title={title + " · FrozenAlex"} description={description} noMain>
+  <WinterSky />
   <main>
     <a class="home" href="/">
       <Icon name="mdi:arrow-left" size={18} />
@@ -39,6 +41,7 @@ const { title, subtitle, description } = Astro.props;
 
 <style>
   main {
+    position: relative;
     max-width: 900px;
     margin: auto;
     padding: clamp(24px, 6vh, 80px) 24px 48px;

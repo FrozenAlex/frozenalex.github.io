@@ -231,9 +231,8 @@ export function createWebGLImageRenderer(
     let context: WebGL2RenderingContext | null;
     try {
       context = canvas.getContext("webgl2", {
-        alpha: true,
+        alpha: false,
         antialias: true,
-        premultipliedAlpha: false,
       });
     } catch (error) {
       handleRenderFailure(error);

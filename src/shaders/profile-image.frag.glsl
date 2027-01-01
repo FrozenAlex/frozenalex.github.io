@@ -24,8 +24,8 @@ void main() {
   uv.x += uv.y * sin(uv.x*20.0 + time*1.0) * factor;
   uv.y += uv.x * sin(uv.y*20.0 + time*1.0) * factor;
 
-  // Modify uv with time when you are ready to add spatial or animated effects.
-  outColor = texture(u_image, uv);
-  outColor.b = outColor.b + 0.5 * d; 
-  outColor.a = d;
+  // Blend here so the browser never composites two copies of the portrait.
+  vec3 original = texture(u_image, v_texCoord).rgb;
+  vec3 distorted = texture(u_image, uv).rgb;
+  outColor = vec4(mix(original, distorted, d), 1.0);
 }

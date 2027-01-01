@@ -1,8 +1,8 @@
 ---
 const bursts = [
-  { left: "18%", top: "22%", color: "#24bede", "--delay": "0s" },
-  { left: "82%", top: "16%", color: "#f39838", "--delay": "3s" },
-  { left: "74%", top: "var(--lower, 73%)", color: "#c87aff", "--delay": "6s" },
+  { left: "18%", top: "22%", color: "#24bede", "--delay": "0s", "--period": "5.1s" },
+  { left: "82%", top: "16%", color: "#f39838", "--delay": "0.6s", "--period": "6.8s" },
+  { left: "74%", top: "var(--lower, 73%)", color: "#c87aff", "--delay": "2.8s", "--period": "7.9s" },
 ];
 const sparks = Array.from({ length: 30 }, (_, i) => ({
   "--angle": `${i * 12}deg`,
@@ -30,7 +30,7 @@ const sparks = Array.from({ length: 30 }, (_, i) => ({
   .burst {
     position: absolute;
     font-size: clamp(52px, 10vw, 140px);
-    animation: gravity 9s ease-in var(--delay) infinite both;
+    animation: gravity var(--period) ease-in var(--delay) infinite both;
   }
 
   .burst::before, span {
@@ -40,7 +40,7 @@ const sparks = Array.from({ length: 30 }, (_, i) => ({
     border-radius: 100%;
     background: linear-gradient(white, currentColor 35%, transparent);
     box-shadow: 0 0 7px currentColor;
-    animation: scatter 9s ease-out var(--delay) infinite both;
+    animation: scatter var(--period) ease-out var(--delay) infinite both;
   }
 
   .burst::before {

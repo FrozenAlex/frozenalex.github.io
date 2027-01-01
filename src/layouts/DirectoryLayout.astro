@@ -1,9 +1,6 @@
 ---
-import { Image } from "astro:assets";
-import { Icon } from "astro-icon/components";
 import MainLayout from "./MainLayout.astro";
 import WinterSky from "../components/WinterSky.astro";
-import ice from "../images/iceCube.png";
 
 interface Props {
   title: string;
@@ -17,23 +14,12 @@ const { title, subtitle, description } = Astro.props;
 <MainLayout title={title + " · FrozenAlex"} description={description} noMain>
   <WinterSky />
   <main>
-    <a class="home" href="/">
-      <Icon name="mdi:arrow-left" size={18} />
-      <span><span class="accent">Frozen</span>Alex</span>
+    <a class="home" href="/" aria-label="FrozenAlex home">
+      <span class="accent">Frozen</span>Alex
     </a>
     <header>
       <h1>{title}</h1>
       <p>{subtitle}</p>
-      <div class="ice" aria-hidden="true">
-        <Image src={ice} width={192} alt="" />
-        <svg viewBox="0 0 140 110" fill="currentColor">
-          <path id="spark" d="M12 0Q12 12 24 12Q12 12 12 24Q12 12 0 12Q12 12 12 0" />
-          <use href="#spark" transform="translate(119 65) scale(.75)" />
-          <use href="#spark" transform="translate(8 80) scale(.45)" />
-          <circle cx="112" cy="9" r="2" />
-          <circle cx="131" cy="49" r="1.5" />
-        </svg>
-      </div>
     </header>
     <slot />
   </main>
@@ -48,14 +34,14 @@ const { title, subtitle, description } = Astro.props;
   }
 
   .home {
-    display: inline-flex;
-    gap: 8px;
-    align-items: center;
-    font-weight: 650;
+    display: inline-block;
+    font-size: clamp(1.375rem, 2.5vw, 1.5rem);
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
   }
 
   header {
-    position: relative;
     margin: 36px 0 40px;
   }
 
@@ -71,34 +57,11 @@ const { title, subtitle, description } = Astro.props;
     color: #b0b6bf;
   }
 
-  .ice {
-    position: absolute;
-    width: 134px;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #aefaff;
-  }
-
-  .ice img {
-    width: 72%;
-    margin: auto;
-    transform: rotate(12deg);
-    filter: drop-shadow(0 5px 24px #36dfff29);
-  }
-
-  .ice svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-  }
-
   .home:hover { color: var(--accent-color); }
 
   @media (max-width: 760px) {
     main { max-width: 520px; padding: 24px 16px 40px; }
-    header { margin: 26px 0 28px; padding-right: 80px; }
-    .ice { width: 76px; right: 0; }
+    header { margin: 26px 0 28px; }
     p { font-size: 0.875rem; }
   }
 </style>
